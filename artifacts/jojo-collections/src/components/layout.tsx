@@ -390,6 +390,11 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
   /* Mobile bottom padding: tab bar (logged in) = ~64px; pill (guest) = ~96px */
   const mobilePb = user ? "pb-20 md:pb-0" : "pb-28 md:pb-0";
+  const isNativeTwa = typeof document !== "undefined" &&
+    document.referrer.startsWith("android-app://app.web.lenz_fragrances.twa");
+  const footerSpacing = isNativeTwa
+    ? (user ? "pt-6 pb-20 md:pb-6" : "pt-6 pb-28 md:pb-6")
+    : (user ? "py-10 pb-20 md:pb-10" : "py-10 pb-28 md:pb-10");
 
   return (
     <div className="min-h-screen flex flex-col relative">
@@ -617,8 +622,18 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
       <main className={`flex-1 w-full relative z-10 ${mobilePb}`}>{children}</main>
 
-      <footer className={`glass-panel mt-auto border-t border-white/10 py-10 relative z-10 ${user ? "pb-20 md:pb-10" : "pb-28 md:pb-10"}`}>
+      <footer className={`glass-panel mt-auto border-t border-white/10 relative z-10 ${footerSpacing}`}>
         <div className="max-w-7xl mx-auto px-4">
+          {isNativeTwa ? (
+            <div className="mb-5 text-center">
+              <p className="font-serif text-sky-50 font-bold mb-3 tracking-widest">{STORE_NAME.toUpperCase()}</p>
+              <p className="font-medium text-sky-100 mb-2 uppercase tracking-wider text-xs">Legal</p>
+              <nav aria-label="Legal information" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                <Link href="/privacy-policy" className="text-sky-300/60 hover:text-sky-100 text-sm">Privacy Policy</Link>
+                <Link href="/terms" className="text-sky-300/60 hover:text-sky-100 text-sm">Terms & Conditions</Link>
+              </nav>
+            </div>
+          ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 text-sm">
             <div>
               <p className="font-serif text-sky-50 font-bold mb-3 tracking-widest">{STORE_NAME.toUpperCase()}</p>
@@ -654,6 +669,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </div>
+          )}
           <div className="border-t border-white/10 pt-6 text-center">
             {(settings.instagramUrl || settings.tiktokUrl || settings.twitterUrl || whatsappUrl) && (
               <div className="flex items-center justify-center gap-5 mb-4">
