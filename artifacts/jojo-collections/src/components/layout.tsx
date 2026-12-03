@@ -392,7 +392,11 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
   const mobilePb = user ? "pb-20 md:pb-0" : "pb-28 md:pb-0";
   const isNativeTwa = typeof document !== "undefined" &&
     document.referrer.startsWith("android-app://app.web.lenz_fragrances.twa");
-  const footerSpacing = isNativeTwa
+  const isStandalonePwa = typeof window !== "undefined" &&
+    (window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
+  const isCompactAppFooter = isNativeTwa || isStandalonePwa;
+  const footerSpacing = isCompactAppFooter
     ? (user ? "pt-6 pb-20 md:pb-6" : "pt-6 pb-28 md:pb-6")
     : (user ? "py-10 pb-20 md:pb-10" : "py-10 pb-28 md:pb-10");
 
@@ -624,7 +628,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
       <footer className={`glass-panel mt-auto border-t border-white/10 relative z-10 ${footerSpacing}`}>
         <div className="max-w-7xl mx-auto px-4">
-          {isNativeTwa ? (
+          {isCompactAppFooter ? (
             <div className="mb-5 text-center">
               <p className="font-serif text-sky-50 font-bold mb-3 tracking-widest">{STORE_NAME.toUpperCase()}</p>
               <p className="font-medium text-sky-100 mb-2 uppercase tracking-wider text-xs">Legal</p>
