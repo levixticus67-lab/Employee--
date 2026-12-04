@@ -358,7 +358,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
     { href: "/", label: "Home" },
     { href: "/shop", label: "Shop" },
     { href: "/bundles", label: "Bundles" },
-    { href: "/blog", label: "Journal" },
+    { href: "/discover", label: "Discover" },
     { href: "/wishlist", label: "Wishlist" },
   ];
 

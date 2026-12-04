@@ -6,13 +6,14 @@ import { useCart } from "@/components/cart-context";
 import { useWishlist } from "@/components/wishlist-context";
 import { useCurrency } from "@/components/currency-context";
 import { Button } from "@/components/ui/button";
-import { Star, Minus, Plus, ShoppingBag, Heart, Share2, Bell, ChevronRight, ChevronLeft, Flame } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Heart, Share2, Bell, ChevronRight, ChevronLeft, Flame, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { getListProductReviewsQueryKey } from "@workspace/api-client-react";
 import { apiFetch } from "@/lib/api";
 import { useStoreName } from "@/lib/use-store-name";
 import { CldImg } from "@/components/cld-img";
+import { getNoteArtwork, splitFragranceNotes } from "@/lib/fragrance-discovery";
 
 type RelatedProduct = { id: string; name: string; brand: string; price: number; salePrice?: number | null; imageUrl: string | null };
 
@@ -438,21 +439,48 @@ export default function ProductDetail() {
               </div>
             )}
 
-            <div className="space-y-3 pt-6 border-t border-white/10">
-              {product.topNotes && (
-                <div><span className="font-medium text-sky-200 text-xs tracking-wider uppercase">Top Notes: </span><span className="text-sky-300/65 text-sm">{product.topNotes}</span></div>
-              )}
-              {product.heartNotes && (
-                <div><span className="font-medium text-sky-200 text-xs tracking-wider uppercase">Heart Notes: </span><span className="text-sky-300/65 text-sm">{product.heartNotes}</span></div>
-              )}
-              {product.baseNotes && (
-                <div><span className="font-medium text-sky-200 text-xs tracking-wider uppercase">Base Notes: </span><span className="text-sky-300/65 text-sm">{product.baseNotes}</span></div>
-              )}
+            <div className="space-y-5 border-t border-white/10 pt-6">
+              {[
+                { label: "Top notes", description: "The first impression", value: product.topNotes },
+                { label: "Heart notes", description: "The character of the scent", value: product.heartNotes },
+                { label: "Base notes", description: "The lasting finish", value: product.baseNotes },
+              ].map((tier) => {
+                const notes = splitFragranceNotes(tier.value);
+                if (notes.length === 0) return null;
+                return (
+                  <section key={tier.label} aria-label={tier.label}>
+                    <div className="mb-3 flex items-end justify-between gap-3">
+                      <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-100">{tier.label}</h3>
+                      <p className="text-[11px] text-sky-300/45">{tier.description}</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {notes.map((note) => {
+                        const artwork = getNoteArtwork(note);
+                        return (
+                          <div key={note} className="flex min-h-24 flex-col items-center justify-center rounded-xl border border-white/8 bg-white/[0.03] px-2 py-3 text-center">
+                            <span className="mb-1 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06]">
+                              {artwork ? (
+                                <img src={artwork} alt="" loading="lazy" className="h-10 w-10 object-contain" />
+                              ) : (
+                                <Tag className="h-5 w-5 text-sky-200/55" aria-hidden="true" />
+                              )}
+                            </span>
+                            <span className="text-xs font-medium text-sky-100">{note}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                );
+              })}
               {product.notes?.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {product.notes.map((note: string) => (
-                    <span key={note} className="text-xs glass-card px-2.5 py-1 rounded-full text-sky-300/80">{note}</span>
-                  ))}
+                <div className="border-t border-white/10 pt-4">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300/55">All notes</p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.notes.map((note: string) => (
+                      <span key={note} className="text-xs glass-card px-2.5 py-1 rounded-full text-sky-300/80">{note}</span>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

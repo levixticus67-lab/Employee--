@@ -24,6 +24,7 @@ import LoginPage     from "@/pages/login";
 import SignupPage    from "@/pages/signup";
 import ForgotPasswordPage from "@/pages/forgot-password";
 import WishlistPage  from "@/pages/wishlist";
+import DiscoverPage from "@/pages/discover";
 import BlogPage      from "@/pages/blog";
 import BlogPostPage  from "@/pages/blog-post";
 import BundlesPage   from "@/pages/bundles";
@@ -131,6 +132,7 @@ function Router() {
       <Route path="/checkout">       <ProtectedRoute allowGuest requireGuestMode><Checkout /></ProtectedRoute></Route>
       <Route path="/order/:id">      <ProtectedRoute allowGuest requireGuestMode><OrderConfirmation /></ProtectedRoute></Route>
       <Route path="/wishlist">       <ProtectedRoute allowGuest requireGuestMode><WishlistPage /></ProtectedRoute></Route>
+      <Route path="/discover">       <ProtectedRoute allowGuest><DiscoverPage /></ProtectedRoute></Route>
       <Route path="/blog">           <ProtectedRoute allowGuest><BlogPage /></ProtectedRoute></Route>
       <Route path="/blog/:id">       <ProtectedRoute allowGuest><BlogPostPage /></ProtectedRoute></Route>
       <Route path="/bundles">        <ProtectedRoute allowGuest><BundlesPage /></ProtectedRoute></Route>
